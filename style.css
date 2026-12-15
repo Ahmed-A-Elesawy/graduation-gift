@@ -1484,3 +1484,268 @@ body{font-family:var(--font-clean);background-color:var(--cream);color:var(--dar
   .pt-1{width:48px}.pt-2{width:42px}
   .uni-grid-bg{background-size:40px 40px}
 }
+/* =============================================
+   ADD-ON 8 — INTERACTIVE MILESTONE VAULTS (YLY + UNI)
+============================================= */
+.vault-trigger-wrap{
+  position:relative;z-index:6;
+  text-align:center;
+  margin-top:46px;
+}
+
+.vault-btn{
+  position:relative;
+  display:inline-flex;align-items:center;gap:14px;
+  padding:16px 34px;
+  border-radius:60px;
+  font-family:var(--font-clean);
+  font-size:.98rem;font-weight:600;letter-spacing:.6px;
+  color:#fff;cursor:pointer;
+  border:2px solid rgba(244,197,93,.55);
+  overflow:hidden;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,border-color .35s ease;
+}
+.vault-btn::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:translateX(-120%);
+  transition:transform .7s ease;
+}
+.vault-btn:hover::before{transform:translateX(120%)}
+
+.yly-vault-btn{
+  background:linear-gradient(135deg,var(--purple),var(--rose),var(--peach));
+  background-size:220% 220%;
+  animation:btnGradient 5s ease infinite;
+  box-shadow:0 14px 38px rgba(231,84,128,.42),0 0 25px rgba(244,197,93,.22);
+}
+.yly-vault-btn:hover{
+  transform:translateY(-4px) scale(1.03);
+  box-shadow:0 20px 48px rgba(231,84,128,.6),0 0 35px rgba(244,197,93,.4);
+  border-color:var(--gold);
+}
+
+.uni-vault-btn{
+  background:linear-gradient(135deg,#1d4e78,#2f7bb8,#56a8e8);
+  background-size:220% 220%;
+  animation:btnGradient 5s ease infinite;
+  border-color:rgba(142,212,255,.6);
+  box-shadow:0 14px 38px rgba(42,100,150,.5),0 0 25px rgba(142,212,255,.25);
+}
+.uni-vault-btn:hover{
+  transform:translateY(-4px) scale(1.03);
+  box-shadow:0 20px 48px rgba(42,100,150,.72),0 0 35px rgba(142,212,255,.45);
+  border-color:#fff;
+}
+
+.vb-sparkle{font-size:1.2rem;animation:starPulse 2s ease-in-out infinite}
+.vb-arrow{
+  display:inline-block;font-size:1.15rem;
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+.vault-btn.is-open .vb-arrow{transform:rotate(180deg)}
+
+/* Smooth expandable drawer */
+.vault-drawer{
+  position:relative;z-index:5;
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  transition:grid-template-rows .65s cubic-bezier(.4,0,.2,1),opacity .5s ease,margin-top .5s ease;
+  margin-top:0;
+}
+.vault-drawer.is-open{
+  grid-template-rows:1fr;
+  opacity:1;
+  margin-top:42px;
+}
+.vault-drawer-inner{overflow:hidden;padding:10px 4px 16px}
+
+.vault-cards{
+  max-width:1020px;margin:0 auto;
+  display:flex;flex-direction:column;gap:36px;
+}
+
+/* Individual Milestone Card */
+.vault-card{
+  display:grid;
+  grid-template-columns:340px 1fr;
+  gap:34px;align-items:center;
+  padding:30px;
+  border-radius:28px;
+  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(249,180,199,.24);
+  box-shadow:0 24px 65px rgba(0,0,0,.48),inset 0 1px 1px rgba(255,255,255,.14);
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.vault-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(244,197,93,.5);
+  box-shadow:0 30px 75px rgba(0,0,0,.6),0 0 40px rgba(249,180,199,.16);
+}
+.vault-card.vc-reverse{grid-template-columns:1fr 340px}
+.vault-card.vc-reverse .vc-poster{order:2}
+.vault-card.vc-reverse .vc-body{order:1}
+
+.uni-card{
+  border-color:rgba(142,212,255,.26);
+  background:linear-gradient(135deg,rgba(100,180,255,.09),rgba(255,255,255,.03));
+}
+.uni-card:hover{
+  border-color:rgba(142,212,255,.6);
+  box-shadow:0 30px 75px rgba(0,0,0,.62),0 0 45px rgba(100,180,255,.2);
+}
+
+/* Poster / Image side */
+.vc-poster{
+  position:relative;
+  width:100%;aspect-ratio:4/4.3;
+  border-radius:22px;overflow:hidden;
+  border:2px solid rgba(244,197,93,.45);
+  background:#180d2b;
+  box-shadow:0 18px 45px rgba(0,0,0,.5);
+}
+.uni-poster-frame{
+  border-color:rgba(142,212,255,.5);
+  background:#0d1828;
+}
+.vc-img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  position:relative;z-index:2;
+  transition:transform .5s ease;
+}
+.vault-card:hover .vc-img{transform:scale(1.04)}
+.vc-poster.has-img .vc-placeholder{display:none}
+
+.vc-floating-tag{
+  position:absolute;top:14px;left:14px;z-index:5;
+  padding:6px 14px;border-radius:30px;
+  background:rgba(15,26,46,.82);
+  border:1px solid rgba(142,212,255,.55);
+  color:#8ed4ff;font-size:.72rem;font-weight:700;letter-spacing:.6px;
+  backdrop-filter:blur(8px);
+}
+.vc-corner{position:absolute;width:26px;height:26px;border:2px solid var(--gold);z-index:5;pointer-events:none}
+.vc-corner.tl{top:8px;left:8px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+.vc-corner.br{bottom:8px;right:8px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+
+/* Luxury Placeholder Poster (when official image isn't out yet) */
+.vc-placeholder{
+  position:absolute;inset:0;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;text-align:center;
+}
+.yly-ph-gold{
+  background:
+    radial-gradient(circle at 50% 35%,rgba(244,197,93,.28) 0%,transparent 62%),
+    linear-gradient(160deg,#2c1644 0%,#1a0c2b 60%,#12071f 100%);
+}
+.yly-ph-purple{
+  background:
+    radial-gradient(circle at 50% 35%,rgba(231,84,128,.28) 0%,transparent 62%),
+    linear-gradient(160deg,#31153f 0%,#1c0d2e 60%,#11071e 100%);
+}
+.ph-orb{
+  position:absolute;width:160px;height:160px;border-radius:50%;
+  border:1px dashed rgba(244,197,93,.35);
+  animation:pgSpin 18s linear infinite;
+}
+.ph-crown{
+  font-size:3.4rem;margin-bottom:10px;
+  filter:drop-shadow(0 0 20px rgba(244,197,93,.85));
+  animation:gsMoon 4s ease-in-out infinite;
+}
+.ph-rank{
+  font-size:.78rem;font-weight:700;letter-spacing:3px;
+  color:var(--gold);margin-bottom:4px;
+}
+.ph-title{
+  font-family:var(--font-fancy);font-size:2rem;color:#fff;
+  margin-bottom:18px;
+  text-shadow:0 0 18px rgba(249,180,199,.5);
+}
+.ph-note{
+  display:inline-block;padding:7px 14px;border-radius:20px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  color:rgba(255,240,248,.8);font-size:.74rem;line-height:1.4;
+}
+
+/* Card Text Body */
+.vc-body{text-align:left}
+.vc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}
+.vc-badge{
+  padding:6px 15px;border-radius:30px;
+  font-size:.72rem;font-weight:700;letter-spacing:1px;
+}
+.gold-badge{background:rgba(244,197,93,.18);color:var(--gold);border:1px solid rgba(244,197,93,.45)}
+.rose-badge{background:rgba(231,84,128,.2);color:var(--pink);border:1px solid rgba(249,180,199,.4)}
+.blue-badge{background:rgba(100,180,255,.18);color:#8ed4ff;border:1px solid rgba(142,212,255,.45)}
+.vc-date{font-size:.82rem;color:rgba(255,235,245,.58);font-style:italic}
+
+.vc-heading{
+  font-family:var(--font-fancy);
+  font-size:2rem;line-height:1.25;
+  color:#fff;margin-bottom:14px;
+}
+.uni-card .vc-heading{color:#bfe6ff}
+
+.vc-text{
+  font-size:.96rem;line-height:1.85;
+  color:rgba(255,240,248,.86);margin-bottom:14px;
+}
+.vc-text strong{color:var(--gold);font-weight:600}
+.uni-card .vc-text strong{color:#8ed4ff}
+
+/* "Just an Engineer 👷‍♀️🫧" special signature badge */
+.engineer-signature{
+  margin:20px 0 18px;
+  display:inline-block;
+  padding:10px 24px;
+  border-radius:50px;
+  background:linear-gradient(135deg,rgba(142,212,255,.18),rgba(244,197,93,.16));
+  border:1.5px solid rgba(142,212,255,.55);
+  box-shadow:0 8px 25px rgba(100,180,255,.22),inset 0 1px 1px rgba(255,255,255,.25);
+}
+.engineer-signature span{
+  font-family:var(--font-fancy);
+  font-size:1.45rem;
+  color:#fff;
+  letter-spacing:.5px;
+  text-shadow:0 0 14px rgba(142,212,255,.7);
+}
+
+.vc-pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.vc-pill{
+  padding:6px 15px;border-radius:40px;
+  font-size:.8rem;color:#FFE9F0;
+  background:rgba(249,180,199,.12);
+  border:1px solid rgba(249,180,199,.26);
+}
+.uni-pills .vc-pill{
+  color:#D6EEFF;
+  background:rgba(100,180,255,.12);
+  border-color:rgba(100,180,255,.28);
+}
+
+/* Responsive Vaults */
+@media(max-width:860px){
+  .vault-card,.vault-card.vc-reverse{
+    grid-template-columns:1fr;
+    max-width:520px;margin:0 auto;
+    gap:24px;padding:24px;
+  }
+  .vault-card.vc-reverse .vc-poster{order:1}
+  .vault-card.vc-reverse .vc-body{order:2}
+  .vc-poster{max-width:340px;margin:0 auto}
+  .vc-body{text-align:center}
+  .vc-meta,.vc-pill-row{justify-content:center}
+}
+@media(max-width:480px){
+  .vault-btn{padding:14px 22px;font-size:.86rem;gap:10px}
+  .vault-card{padding:20px 18px;border-radius:22px}
+  .vc-heading{font-size:1.65rem}
+  .vc-text{font-size:.9rem;line-height:1.78}
+  .engineer-signature span{font-size:1.25rem}
+}

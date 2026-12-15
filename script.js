@@ -1026,3 +1026,52 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 })();
+/* ADD-ON ENGINE v3 — EXPANDABLE MILESTONE VAULTS (100% additive) */
+(function () {
+  "use strict";
+
+  function setupVaultButtons() {
+    var buttons = document.querySelectorAll(".vault-btn[data-vault-target]");
+    Array.prototype.forEach.call(buttons, function (btn) {
+      if (btn.dataset.vaultBound === "1") return;
+      btn.dataset.vaultBound = "1";
+
+      btn.addEventListener("click", function () {
+        var targetId = btn.getAttribute("data-vault-target");
+        var drawer = document.getElementById(targetId);
+        if (!drawer) return;
+
+        var isOpen = drawer.classList.toggle("is-open");
+        btn.classList.toggle("is-open", isOpen);
+
+        var label = btn.querySelector(".vb-text");
+        if (label) {
+          if (targetId === "yly-vault") {
+            label.textContent = isOpen
+              ? "Hide YLY Milestones & Recognition"
+              : "Explore Your YLY Milestones & Recognition";
+          } else if (targetId === "uni-vault") {
+            label.textContent = isOpen
+              ? "Hide Workshop & Engineering Milestones"
+              : "Explore Your Workshop & Engineering Milestones";
+          }
+        }
+
+        if (isOpen) {
+          setTimeout(function () {
+            drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            if (window.AOS && typeof AOS.refresh === "function") {
+              AOS.refresh();
+            }
+          }, 220);
+        }
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupVaultButtons);
+  } else {
+    setupVaultButtons();
+  }
+})();
