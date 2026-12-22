@@ -1749,3 +1749,57 @@ body{font-family:var(--font-clean);background-color:var(--cream);color:var(--dar
   .vc-text{font-size:.9rem;line-height:1.78}
   .engineer-signature span{font-size:1.25rem}
 }
+/* =============================================
+   ADD-ON 9 — YLY "BETWEEN THE GRIND" CARD
+============================================= */
+.vc-break-card{
+  grid-template-columns:1.15fr 1fr;
+  gap:30px;
+}
+.vc-break-photos{
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:16px;
+  align-items:stretch;
+}
+.vc-photo{
+  position:relative;
+  border-radius:20px;overflow:hidden;
+  border:2px solid rgba(249,180,199,.35);
+  background:#1a0e2b;
+  box-shadow:0 14px 35px rgba(0,0,0,.45);
+}
+.vc-photo-group{
+  aspect-ratio:3/4;
+  border-color:rgba(244,197,93,.5);
+}
+.vc-photo-vertical{
+  aspect-ratio:9/16;
+  border-color:rgba(249,180,199,.55);
+}
+.vc-photo-tag{
+  position:absolute;top:10px;left:10px;z-index:5;
+  padding:5px 12px;border-radius:20px;
+  background:rgba(20,12,35,.82);
+  border:1px solid rgba(244,197,93,.5);
+  color:var(--gold);font-size:.68rem;font-weight:700;letter-spacing:.5px;
+  backdrop-filter:blur(6px);
+}
+.vc-photo-tag.pink-tag{
+  background:rgba(45,15,40,.85);
+  border-color:rgba(249,180,199,.6);
+  color:var(--pink);
+}
+
+@media(max-width:860px){
+  .vc-break-card{grid-template-columns:1fr}
+  .vc-break-photos{
+    grid-template-columns:1fr 1fr;
+    max-width:420px;margin:0 auto;
+  }
+}
+@media(max-width:480px){
+  .vc-break-photos{grid-template-columns:1fr;gap:12px}
+  .vc-photo-group,.vc-photo-vertical{aspect-ratio:4/3}
+  .vc-photo-vertical{aspect-ratio:3/4}
+}
