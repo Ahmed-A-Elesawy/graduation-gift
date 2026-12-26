@@ -1803,3 +1803,24 @@ body{font-family:var(--font-clean);background-color:var(--cream);color:var(--dar
   .vc-photo-group,.vc-photo-vertical{aspect-ratio:4/3}
   .vc-photo-vertical{aspect-ratio:3/4}
 }
+
+/* =============================================
+   ADD-ON 10 — THE TRUE #1 (BEST MEMBER CARD UPDATE)
+============================================= */
+.vc-quote-inline{
+  margin:20px 0;
+  padding:18px 22px;
+  border-left:3px solid var(--gold);
+  border-radius:0 14px 14px 0;
+  background:rgba(244,197,93,.09);
+  font-family:var(--font-fancy);
+  font-size:1.25rem;
+  line-height:1.6;
+  color:#FFE9D6;
+  box-shadow:0 4px 15px rgba(244,197,93,.08);
+}
+.vc-quote-inline em{
+  color:var(--gold);
+  font-weight:700;
+  font-style:normal;
+}
